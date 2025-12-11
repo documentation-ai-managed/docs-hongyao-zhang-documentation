@@ -1,0 +1,180 @@
+---
+title: Welcome to AutoCoder.cc
+description: AutoCoder.cc is an AI-powered platform that enables users to build production-ready web applications through natural language chats, without requiring any coding expertise. This introduction covers the product's purpose, benefits, and high-level overview.
+---
+
+## Overview
+
+AutoCoder.cc transforms your ideas into fully functional web applications using AI. You describe your app in plain English via chat, and the platform generates complete front-end, back-end, and database code. No coding skills required—deploy production-ready apps in minutes.
+
+This tool integrates modern stacks like React for UI, Node.js for servers, and PostgreSQL for data persistence. You focus on your business logic while AI handles the technical details.
+
+```mermaid
+sequenceDiagram
+    You->>AutoCoder: "Build a todo app with user auth"
+    AutoCoder->>AI: Generate code
+    AI->>AutoCoder: Full-stack code
+    AutoCoder->>You: Deployable app
+```
+
+## Key Features and Benefits
+
+AutoCoder.cc offers powerful capabilities that save you time and effort.
+
+<Columns cols={3}>
+  <Card title="No-Code Generation" icon="zap" href="/docs/features/generation">
+    Chat in natural language to create React front-ends, Express back-ends, and Prisma databases automatically.
+  </Card>
+  <Card title="Production-Ready" icon="shield" href="/docs/features/production">
+    Apps include authentication, responsive design, API routes, and deployment configs for Vercel or Netlify.
+  </Card>
+  <Card title="Instant Deployment" icon="rocket" href="/docs/features/deploy">
+    One-click deploys with environment variables and CI/CD pipelines ready to go.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Start with simple apps like task managers, then scale to dashboards or e-commerce sites.
+</Callout>
+
+## How AutoCoder.cc Generates Full-Stack Apps
+
+You interact via a chat interface. The AI analyzes your requirements and outputs a complete project structure.
+
+<Steps>
+  <Step title="Describe Your Idea" icon="message-circle">
+    Type: "Create a user dashboard with login, charts, and real-time updates using Socket.io."
+  </Step>
+  <Step title="AI Processes" icon="brain">
+    The model plans components: UI with Tailwind CSS, API with JWT auth, and Supabase for realtime DB.
+  </Step>
+  <Step title="Generate & Review" icon="code">
+    Download ZIP with all code. Edit if needed, then deploy.
+  </Step>
+  <Step title="Deploy Live" icon="globe">
+    Push to GitHub and deploy—your app goes live instantly.
+  </Step>
+</Steps>
+
+## Example: Todo App Generation
+
+See how AutoCoder.cc turns a prompt into code. Compare manual vs. AI-generated.
+
+<Tabs>
+  <Tab title="Your Prompt" icon="edit">
+    "Build a todo app: add tasks, mark complete, persist to database, user login required."
+  </Tab>
+  <Tab title="Generated React Component" icon="react">
+    <CodeGroup tabs="React Component">
+```tsx
+// components/TodoList.tsx
+import { useState, useEffect } from 'react';
+import { useAuth } from '../hooks/useAuth';
+
+interface Todo {
+  id: string;
+  text: string;
+  completed: boolean;
+}
+
+export default function TodoList() {
+  const [todos, setTodos] = useState<Todo[]>([]);
+  const [newTodo, setNewTodo] = useState('');
+  const { user } = useAuth();
+
+  useEffect(() => {
+    fetchTodos();
+  }, [user]);
+
+  const fetchTodos = async () => {
+    const res = await fetch('/api/todos');
+    setTodos(await res.json());
+  };
+
+  const addTodo = async () => {
+    await fetch('/api/todos', {
+      method: 'POST',
+      body: JSON.stringify({ text: newTodo }),
+    });
+    setNewTodo('');
+    fetchTodos();
+  };
+
+  return (
+    <div className="max-w-md mx-auto p-6 bg-white shadow-lg rounded-lg">
+      <h2 className="text-2xl font-bold mb-4">Your Todos</h2>
+      <input
+        value={newTodo}
+        onChange={(e) => setNewTodo(e.target.value)}
+        className="w-full p-2 border rounded mb-4"
+        placeholder="Add a new todo..."
+      />
+      <button
+        onClick={addTodo}
+        className="w-full bg-blue-500 text-white p-2 rounded hover:bg-blue-600"
+      >
+        Add Todo
+      </button>
+      <ul className="mt-4 space-y-2">
+        {todos.map((todo) => (
+          <li key={todo.id} className="flex items-center p-2 bg-gray-50 rounded">
+            <input type="checkbox" checked={todo.completed} readOnly />
+            <span className={todo.completed ? 'line-through ml-2' : 'ml-2'}>
+              {todo.text}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+```
+    </CodeGroup>
+  </Tab>
+  <Tab title="Backend API" icon="server">
+```typescript
+// pages/api/todos.ts
+import { NextApiRequest, NextApiResponse } from 'next';
+import { getSession } from 'next-auth/react';
+import { PrismaClient } from '@prisma/client';
+
+const prisma = new PrismaClient();
+
+export default async function handler(req: NextApiRequest, res: NextApiResponse) {
+  const session = await getSession({ req });
+  if (!session) return res.status(401).json({ error: 'Unauthorized' });
+
+  if (req.method === 'GET') {
+    const todos = await prisma.todo.findMany({
+      where: { userId: session.user.id },
+    });
+    res.json(todos);
+  } else if (req.method === 'POST') {
+    const { text } = req.body;
+    const todo = await prisma.todo.create({
+      data: { text, userId: session.user.id },
+    });
+    res.json(todo);
+  }
+}
+```
+  </Tab>
+</Tabs>
+
+## Support and Resources
+
+<ExpandableGroup>
+  <Expandable title="Community Discord" default-open="true">
+    Join 10k+ developers sharing prompts and apps. Get templates for SaaS, blogs, and more.
+  </Expandable>
+  <Expandable title="Documentation">
+    Full guides on custom prompts, integrations, and scaling apps.
+  </Expandable>
+  <Expandable title="Enterprise Support">
+    Contact sales@autocoder.cc for teams, private deployments, and SLAs.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="success">
+  Ready to build? Chat with AutoCoder.cc now and launch your first app today.
+</Callout>

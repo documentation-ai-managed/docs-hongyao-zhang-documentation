@@ -1,0 +1,160 @@
+---
+title: Changelog
+description: Track the evolution of AutoCoder.cc with details on new features, improvements, and fixes across versions.
+---
+
+## Overview
+
+AutoCoder.cc evolves rapidly to deliver better AI-powered web app generation. You stay informed on updates that enhance your ability to build production-ready applications from simple chat prompts. Review this changelog to see recent releases, understand changes, and plan upgrades.
+
+<Callout kind="info">
+  Enable auto-updates in your dashboard to receive the latest features seamlessly. Check your account settings for the toggle.
+</Callout>
+
+<Update label="2024-10-15" description="v1.3.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration: Multiple users edit generated apps simultaneously via shared sessions.
+- Integrated PostgreSQL support: Generate apps with robust relational databases out-of-the-box.
+- Custom domain deployment: Connect your own domain directly from the chat interface.
+
+## Improvements
+
+- Enhanced code generation speed by 40% for complex full-stack apps.
+- Improved UI previews with interactive element testing before deployment.
+
+## Bug Fixes
+
+- Fixed intermittent deployment failures on Vercel integrations.
+- Resolved token limit issues during long chat sessions.
+
+</Update>
+
+<Update label="2024-09-25" description="v1.2.1" tags={["bugfix", "security"]}>
+
+## Bug Fixes
+
+- Patched authentication vulnerability in generated Next.js apps.
+- Corrected database schema generation for MongoDB collections with nested objects.
+
+## Improvements
+
+- Optimized memory usage for large-scale app generations.
+- Added better error messages for invalid prompt structures.
+
+</Update>
+
+<Update label="2024-09-10" description="v1.2.0" tags={["feature", "breaking"]}>
+
+## New Features
+
+- Voice-to-app: Convert spoken ideas into functional web apps using speech recognition.
+- Advanced analytics dashboard: Track app usage metrics post-generation.
+- Plugin system: Extend AutoCoder with custom AI models.
+
+## Breaking Changes
+
+- Updated default backend to Node.js 20; migrate older apps if using legacy versions.
+
+## Bug Fixes
+
+- Fixed React component hydration mismatches in SSR apps.
+
+</Update>
+
+## Upgrade Process
+
+Follow these steps to update your AutoCoder.cc projects to the latest version.
+
+<Steps>
+  <Step title="Check Current Version" icon="package">
+
+    Open your project dashboard and note the version in the top-right corner.
+
+  </Step>
+  <Step title="Review Changes" icon="book-open">
+
+    Scan this changelog for breaking changes relevant to your apps.
+
+  </Step>
+  <Step title="Regenerate Components" icon="zap">
+
+    Use the "Update Code" button in the editor to apply latest templates.
+
+    <CodeGroup tabs="CLI,Dashboard">
+      ```bash
+      autocoder update --project my-todo-app
+      ```
+      ```javascript
+      // In dashboard console
+      await autocoder.upgradeProject('my-todo-app');
+      ```
+    </CodeGroup>
+
+  </Step>
+  <Step title="Test Deployment" icon="rocket">
+
+    Deploy a test version and verify functionality.
+
+  </Step>
+</Steps>
+
+## Platform-Specific Notes
+
+<Tabs>
+  <Tab title="Vercel" icon="cloud">
+
+    AutoCoder now optimizes Vercel builds automatically. Ensure your `vercel.json` includes:
+
+    ```json
+    {
+      "builds": [{ "src": "package.json", "use": "@vercel/next" }]
+    }
+    ```
+
+  </Tab>
+  <Tab title="Netlify" icon="upload-cloud">
+
+    Update your build command to `npm run build:autocoder` for compatibility.
+
+  </Tab>
+  <Tab title="Self-Hosted" icon="server">
+
+    Run `docker pull autocoder/cc:latest` and restart containers.
+
+  </Tab>
+</Tabs>
+
+## Roadmap
+
+Upcoming releases focus on enterprise features and deeper integrations.
+
+<Columns cols={3}>
+  <Card title="Q4 2024" icon="calendar" href="/roadmap/q4">
+    Enterprise auth, multi-tenant support.
+  </Card>
+  <Card title="Q1 2025" icon="database" href="/roadmap/q1">
+    GraphQL API generation, AI debugging tools.
+  </Card>
+  <Card title="Priority Feedback" icon="message-circle" href="/feedback">
+    Submit requests to shape future updates.
+  </Card>
+</Columns>
+
+<Expandable title="Detailed Migration Guide" default-open="false">
+
+For v1.2.0 breaking changes, update your app's `next.config.js`:
+
+````javascript
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  experimental: {
+    optimizePackageImports: ['autocoder-libs']
+  }
+};
+
+module.exports = nextConfig;
+````
+
+</Expandable>

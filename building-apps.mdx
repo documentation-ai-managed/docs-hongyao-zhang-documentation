@@ -1,0 +1,138 @@
+---
+title: Building Applications with AutoCoder
+description: A step-by-step guide to transforming ideas into fully functional web apps, including customization, testing, and deployment options.
+---
+
+## Overview
+
+Transform your ideas into production-ready web applications using AutoCoder. Chat with the AI to generate complete apps with React frontends, Node.js backends, and databases like PostgreSQL or MongoDB. No coding required—describe your app, and AutoCoder handles integration, styling, and deployment setup.
+
+<Callout kind="tip">
+Start with specific prompts including user flows, key features, and tech stack preferences for best results.
+</Callout>
+
+## Develop Effective Prompts
+
+Craft detailed prompts to build complex apps. Specify frontend (e.g., React with Tailwind CSS), backend (e.g., Express.js), and database (e.g., Prisma with PostgreSQL).
+
+<Tabs>
+  <Tab title="Simple App" icon="zap">
+    Prompt example for a todo list app.
+  </Tab>
+  <Tab title="Complex App" icon="settings">
+    Prompt for a full e-commerce dashboard.
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="Simple,Complex">
+  ```text
+  Build a todo app with React frontend, local storage, drag-and-drop tasks, and dark mode toggle.
+  ```
+  ```text
+  Create a task management SaaS: React + Tailwind frontend with user auth (JWT), Node.js/Express backend, Prisma ORM with PostgreSQL database. Include dashboard, teams, real-time updates via Socket.io, and admin panel.
+  ```
+</CodeGroup>
+
+## Build Your App Step-by-Step
+
+Follow these steps to generate and refine your application.
+
+<Steps>
+  <Step title="Describe Your Idea" icon="message-circle">
+    Enter a detailed prompt in the chat interface. Include features like user authentication, CRUD operations, and UI preferences.
+
+    Example output includes a complete project structure ready for download.
+  </Step>
+  <Step title="Review Generated Code" icon="code">
+    AutoCoder delivers a ZIP file with frontend, backend, and database schemas.
+
+    ```bash
+    unzip autocoder-task-app.zip
+    cd frontend && npm install
+    cd ../backend && npm install
+    ```
+  </Step>
+  <Step title="Run Locally" icon="play">
+    Start services with provided scripts.
+
+    ```bash
+    # Frontend
+    cd frontend && npm run dev
+
+    # Backend (new terminal)
+    cd backend && npm run dev
+
+    # Database (Docker)
+    docker-compose up
+    ```
+  </Step>
+</Steps>
+
+## Customize Generated Components
+
+Modify components via chat for precise control.
+
+<Expandable title="Advanced Customization Tips" default-open="false">
+
+Use follow-up prompts like:
+
+```text
+Add file upload to the user profile page with AWS S3 integration and progress bar.
+```
+
+Regenerate specific files without rebuilding the entire app.
+
+</Expandable>
+
+## Test and Debug
+
+Interact with AI chat to test and fix issues.
+
+<Callout kind="info">
+Share error logs or screenshots in chat for targeted fixes, like "Fix the CORS error in backend" or "Make the login form responsive on mobile."
+</Callout>
+
+Run tests automatically generated:
+
+```javascript
+// frontend/tests/UserAuth.test.tsx
+import { render, screen } from '@testing-library/react';
+import { LoginForm } from '../components/LoginForm';
+
+test('renders login form', () => {
+  render(<LoginForm />);
+  expect(screen.getByLabelText(/email/i)).toBeInTheDocument();
+});
+```
+
+## Deploy Your Application
+
+Choose from multiple hosting options.
+
+<Columns cols={3}>
+  <Card title="Vercel" icon="cloud" href="https://vercel.com" target="_blank">
+    One-click deploy for frontend. Auto-detects Next.js/React.
+  </Card>
+  <Card title="Railway" icon="train" href="https://railway.app" target="_blank">
+    Full-stack deploy: frontend + backend + PostgreSQL in one platform.
+  </Card>
+  <Card title="Docker" icon="docker" href="/docs/self-hosting">
+    Export Docker Compose for custom servers.
+  </Card>
+</Columns>
+
+```mermaid
+graph TD
+    A[Your Idea] --> B[AI Prompt]
+    B --> C[Generate App]
+    C --> D[Customize]
+    D --> E[Test Locally]
+    E --> F[Deploy]
+    F --> G[Live App]
+```
+
+This workflow turns concepts into scalable apps in minutes. Experiment with prompts to match your needs.
+
+## Next Steps
+
+Explore advanced features like real-time collaboration or multi-tenant support in the chat interface.

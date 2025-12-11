@@ -1,0 +1,150 @@
+---
+title: Core Concepts
+description: Explore the foundational elements of how AutoCoder.cc integrates front-end, back-end, and database components to create seamless web applications.
+---
+
+## Overview
+
+AutoCoder.cc transforms your ideas into production-ready web applications through AI-driven code generation. You describe your app in natural language, and the AI handles front-end interfaces, back-end logic, and database schemas. This integration ensures scalable, secure apps without manual coding.
+
+<Callout kind="info">
+  Focus on clear prompts to generate high-quality code. AutoCoder.cc uses advanced models to interpret your requirements and produce interconnected components.
+</Callout>
+
+## AI-Driven Code Generation Process
+
+Follow these steps to build your first app:
+
+<Steps>
+  <Step title="Describe Your Idea" icon="message-circle">
+    Start a chat with a detailed prompt. Include features, user flows, and tech preferences.
+
+    ```
+    Build a task management app with user authentication, task CRUD operations, and real-time updates using React, Node.js, and PostgreSQL.
+    ```
+  </Step>
+  <Step title="Generate Components" icon="zap">
+    AutoCoder.cc creates front-end, back-end, and database code simultaneously.
+  </Step>
+  <Step title="Review and Deploy" icon="rocket">
+    Preview the app, make iterations, and deploy to platforms like Vercel or Railway.
+  </Step>
+</Steps>
+
+## Component Integration
+
+AutoCoder.cc seamlessly connects front-end, back-end, and database layers. Review this flow diagram:
+
+```mermaid
+graph TD
+    A[Your Prompt] --> B[AI Generator]
+    B --> C[React Front-end]
+    B --> D[Express Back-end]
+    B --> E[Prisma + PostgreSQL]
+    C --> D
+    D --> E
+    E --> D
+    D --> C
+```
+
+<Columns cols={3}>
+  <Card title="Front-end" icon="globe" href="#">
+    Responsive React/Vue apps with state management and UI libraries like Tailwind.
+  </Card>
+  <Card title="Back-end" icon="server" href="#">
+    Node.js/Express APIs with authentication, validation, and middleware.
+  </Card>
+  <Card title="Database" icon="database" href="#">
+    Prisma ORM with PostgreSQL schemas, migrations, and queries.
+  </Card>
+</Columns>
+
+## Effective Prompting Techniques
+
+Craft prompts that yield optimal results. Use these patterns:
+
+<Tabs>
+  <Tab title="Basic Prompt" icon="edit-3">
+    Simple descriptions work for prototypes.
+
+    ```text
+    Create a blog app with posts, comments, and admin dashboard.
+    ```
+  </Tab>
+  <Tab title="Advanced Prompt" icon="settings">
+    Specify tech stacks and constraints.
+
+    ```text
+    Build an e-commerce dashboard using Next.js 14, TypeScript, Supabase for auth and database. Include product listings, cart management, Stripe integration, and responsive design with Shadcn/UI.
+    ```
+  </Tab>
+  <Tab title="Iterative Prompt" icon="refresh-cw">
+    Refine existing apps.
+
+    ```text
+    Add real-time notifications to the existing task app using Socket.io. Ensure mobile responsiveness.
+    ```
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="React,Node.js,Prisma">
+  ```tsx
+  // Generated React component
+  import { useState, useEffect } from 'react';
+
+  export default function TaskList({ tasks }) {
+    const [taskList, setTaskList] = useState(tasks);
+    // Fetch and update logic
+    return (
+      <ul>
+        {taskList.map(task => <li key={task.id}>{task.title}</li>)}
+      </ul>
+    );
+  }
+  ```
+  ```js
+  // Generated Express route
+  app.get('/api/tasks', async (req, res) => {
+    const tasks = await prisma.task.findMany();
+    res.json(tasks);
+  });
+  ```
+  ```prisma
+  // Generated schema
+  model Task {
+    id        Int      @id @default(autoincrement())
+    title     String
+    completed Boolean  @default(false)
+    createdAt DateTime @default(now())
+  }
+  ```
+</CodeGroup>
+
+## Customization and Iteration Workflows
+
+Customize generated code through iterative chats.
+
+<ExpandableGroup>
+  <Expandable title="Styling Customization" default-open="true">
+    Request UI changes:
+
+    ```
+    Switch to dark mode theme with Tailwind CSS and add a sidebar navigation.
+    ```
+
+    AutoCoder.cc regenerates only affected components.
+  </Expandable>
+  <Expandable title="Advanced Features">
+    Add integrations like email notifications or file uploads:
+
+    ```
+    Integrate Nodemailer for task completion emails and Cloudinary for image uploads.
+    ```
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="tip">
+  Iterate in small steps: Prompt for one feature at a time to maintain code quality and avoid conflicts.
+</Callout>
+
+Master these concepts to build complex apps efficiently with AutoCoder.cc. Experiment with prompts to see integrations in action.

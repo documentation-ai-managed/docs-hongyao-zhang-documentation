@@ -1,0 +1,113 @@
+---
+title: Quickstart Guide
+description: Get up and running with AutoCoder.cc in just a few minutes by creating an account and generating your first web application via chat.
+---
+
+## Overview
+
+AutoCoder.cc lets you build production-ready web applications through natural language chats with AI. No coding skills required. Follow these steps to create your first app, like a task manager, in minutes.
+
+<Callout kind="tip">
+  You need a free account to start. The process takes under 2 minutes.
+</Callout>
+
+## Create an Account
+
+Sign up quickly to access the AI chat interface.
+
+<Steps>
+  <Step title="Visit the site" icon="globe">
+    Go to [https://autocoder.cc](https://autocoder.cc) and click **Sign Up**.
+  </Step>
+  <Step title="Enter details" icon="user">
+    Provide your email and create a password. Verify your email if prompted.
+  </Step>
+  <Step title="Log in" icon="log-in">
+    Return to the dashboard. You're ready to chat!
+  </Step>
+</Steps>
+
+## Start a Chat Session
+
+From the dashboard, launch a new conversation with the AI.
+
+<Columns cols={2}>
+  <Card title="New Chat" icon="message-circle" href="/docs/chat">
+    Click **New Project** to begin.
+  </Card>
+  <Card title="Project History" icon="history" href="/docs/projects">
+    View past apps anytime.
+  </Card>
+</Columns>
+
+## Generate Your First App
+
+Describe your app idea in the chat. The AI generates full-stack code: React frontend, Node.js backend, and PostgreSQL database.
+
+<Tabs>
+  <Tab title="Task Manager" icon="check-square">
+    Type this prompt:
+    
+    ```markdown
+    Build a task management app. Users add, edit, delete, and mark tasks as complete. Include user authentication, responsive design, and data persistence.
+    ```
+    
+    The AI responds with a preview link in seconds.
+  </Tab>
+  <Tab title="Blog Platform" icon="edit-3">
+    Try this:
+    
+    ```markdown
+    Create a blog app where users post articles, comment, and search by tags. Add admin dashboard for moderation. Use Tailwind CSS for styling.
+    ```
+  </Tab>
+  <Tab title="E-commerce Demo" icon="shopping-bag">
+    Prompt example:
+    
+    ```markdown
+    Generate a simple online store with product catalog, cart, and checkout. Integrate Stripe for payments (sandbox mode). Make it mobile-friendly.
+    ```
+  </Tab>
+</Tabs>
+
+<Callout kind="info">
+  Be specific in prompts for better results. Mention frameworks like `{React}`, `{Next.js}`, or databases like `{PostgreSQL}`.
+</Callout>
+
+## Preview and Deploy
+
+Once generated, test and deploy your app.
+
+<Steps>
+  <Step title="Preview" icon="eye">
+    Click the **Live Preview** button. Interact with the app in your browser.
+  </Step>
+  <Step title="Customize" icon="edit">
+    Chat further: "Add dark mode" or "Fix the login form".
+  </Step>
+  <Step title="Deploy" icon="upload-cloud">
+    Select **Deploy to Vercel** or **Netlify**. Get a live URL instantly.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="Vercel,Netlify">
+  ```bash
+  # Vercel deployment (AI handles this)
+  vercel --prod
+  ```
+  ```bash
+  # Netlify (one-click from preview)
+  netlify deploy --prod --dir=dist
+  ```
+</CodeGroup>
+
+## Next Steps
+
+<Expandable title="Common Customizations" default-open="false">
+  Refine your app:
+  - Add analytics: "Integrate Google Analytics."
+  - Scale database: "Migrate to Supabase."
+  - Export code: Download the full repo as a ZIP.
+</Expandable>
+
+Your first app is live! Explore [advanced prompting](/docs/prompting) or [custom domains](/docs/deploy). AutoCoder.cc handles hosting, scaling, and updates automatically.
